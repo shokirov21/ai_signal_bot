@@ -33,7 +33,7 @@ jobs:
         run: |
           pip install --upgrade pip setuptools wheel
           pip install buildozer==1.5.0 cython==0.29.36 virtualenv pillow
-          python3 -c "from PIL import Image; Image.open('aibot.jpg').save('aibot.png')"
+          python3 -c "from PIL import Image; Image.open('aibot.jpg').convert('RGBA').resize((512, 512)).save('aibot.png')"
           mkdir -p ~/.buildozer/android/platform
           cp -r /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
           mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
