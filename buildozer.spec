@@ -1,10 +1,10 @@
 [app]
-title = AI SMC Signal Bot
-package.name = aismcbot
+title = Nexus AI Quant Terminal
+package.name = nexusquant
 package.domain = org.tradingai
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json
-version = 1.0
+version = 2.0
 requirements = python3,kivy==2.3.0,requests,urllib3,chardet,idna,certifi
 orientation = portrait
 fullscreen = 0
