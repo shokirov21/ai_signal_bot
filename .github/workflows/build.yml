@@ -18,10 +18,16 @@ jobs:
         with:
           python-version: "3.10"
 
+      - name: Java 17 sozlash
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
       - name: Tizim kutubxonalarini ornatish
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential git patch bzip2 xz-utils libltdl-dev libncurses5-dev libncursesw5-dev zlib1g-dev autoconf automake libtool pkg-config cmake libffi-dev libssl-dev zip unzip openjdk-11-jdk
+          sudo apt-get install -y build-essential git patch bzip2 xz-utils libltdl-dev libncurses5-dev libncursesw5-dev zlib1g-dev autoconf automake libtool pkg-config cmake libffi-dev libssl-dev zip unzip
 
       - name: Buildozer, Ikonka va SDK tayyorlash
         run: |
@@ -32,7 +38,7 @@ jobs:
           cp -r /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
           mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
           ln -s /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
-          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-33"
+          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-31"
 
       - name: APK yigish (Build)
         run: |

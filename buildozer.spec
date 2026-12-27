@@ -10,7 +10,7 @@ requirements = python3,kivy==2.3.1,requests,urllib3,chardet,idna,certifi
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE
-android.api = 33
+android.api = 31
 android.minapi = 21
 android.ndk = 25b
 android.build_tools = 34.0.0
