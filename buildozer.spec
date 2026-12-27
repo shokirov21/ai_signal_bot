@@ -10,14 +10,13 @@ requirements = python3,kivy==2.3.1,requests,urllib3,chardet,idna,certifi
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE
-android.api = 31
-android.minapi = 21
+android.api = 34
+android.minapi = 23
 android.ndk = 25b
-android.build_tools = 34.0.0
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.allow_backup = True
-p4a.branch = release-2024.01.21
+android.enable_androidx = True
 
 [buildozer]
 log_level = 2
