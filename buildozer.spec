@@ -4,7 +4,7 @@ package.name = nexusquant
 package.domain = org.tradingai
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json
-icon.filename = %(source.dir)s/aibot.jpg
+icon.filename = %(source.dir)s/aibot.png
 version = 2.0
 requirements = python3,kivy==2.3.0,requests,urllib3,chardet,idna,certifi
 orientation = portrait
