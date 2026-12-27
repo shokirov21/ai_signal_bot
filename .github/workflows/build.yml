@@ -23,11 +23,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential git zlib1g-dev autoconf automake libtool pkg-config cmake libffi-dev libssl-dev zip unzip openjdk-17-jdk
 
-      - name: Buildozer ornatish va build-tools 34.0.0 majburlash
+      - name: Buildozer ornatish va tayyor Android SDK ulash
         run: |
           pip install --upgrade pip setuptools wheel
-          pip install git+https://github.com/kivy/buildozer.git cython==0.29.33 virtualenv
-          python3 -c "import buildozer, os; p = os.path.join(os.path.dirname(buildozer.__file__), chr(116)+chr(97)+chr(114)+chr(103)+chr(101)+chr(116)+chr(115), chr(97)+chr(110)+chr(100)+chr(114)+chr(111)+chr(105)+chr(100)+chr(46)+chr(112)+chr(121)); txt = open(p).read().replace(chr(123)+chr(125), chr(51)+chr(52)+chr(46)+chr(48)+chr(46)+chr(48), 1); open(p, chr(119)).write(txt)"
+          pip install buildozer==1.5.0 cython==0.29.33 virtualenv
+          mkdir -p ~/.buildozer/android/platform
+          ln -s /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
 
       - name: APK yigish (Build)
         run: |
