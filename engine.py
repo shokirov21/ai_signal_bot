@@ -1,4 +1,4 @@
-import requests
+import urllib.request, urllib.parse, ssl
 import json
 
 class ProTradingEngine:
@@ -16,7 +16,10 @@ class ProTradingEngine:
             "apikey": self.twelve_api_key
         }
         try:
-            r = requests.get(self.twelve_url, params=params, timeout=12).json()
+            ctx = ssl._create_unverified_context()
+            full_url = f"{self.twelve_url}?{urllib.parse.urlencode(params)}"
+            req = urllib.request.urlopen(full_url, timeout=12, context=ctx)
+            r = json.loads(req.read().decode("utf-8"))
             if "values" not in r:
                 return None, r.get("message", "Bozor ma'lumotlari kelmadi")
             candles = []
@@ -147,7 +150,10 @@ MANTIQ: [3 qatorlik kuchli SMC, Fibonacci va Price Action asoslangan tahlil]
             "generationConfig": {"temperature": 0.15}
         }
         try:
-            res = requests.post(self.gemini_url, json=payload, timeout=15).json()
+            ctx = ssl._create_unverified_context()
+            data_bytes = json.dumps(payload).encode("utf-8")
+            req_obj = urllib.request.Request(self.gemini_url, data=data_bytes, headers={"Content-Type": "application/json"})
+            res = json.loads(urllib.request.urlopen(req_obj, timeout=15, context=ctx).read().decode("utf-8"))
             if "candidates" in res:
                 return res["candidates"][0]["content"]["parts"][0]["text"]
             return f"SIGNAL: XATO\nMANTIQ: {res.get('error', {}).get('message', 'API xatosi')}"
