@@ -17,7 +17,6 @@ android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.allow_backup = True
 android.enable_androidx = True
-p4a.extra_args = --no-binary charset-normalizer
 
 [buildozer]
 log_level = 2
