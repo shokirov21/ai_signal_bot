@@ -16,7 +16,7 @@ jobs:
       - name: Python 3.11 sozlash
         uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: "3.12"
 
       - name: Java 17 sozlash
         uses: actions/setup-java@v4
@@ -43,6 +43,7 @@ jobs:
       - name: APK yigish (Build)
         env:
           GRADLE_OPTS: "-Xmx3072m -Dorg.gradle.daemon=false"
+          PIP_NO_BINARY: "charset-normalizer"
         run: |
           buildozer android debug > build.log 2>&1 || (grep -iE "error:|failed|exception|fatal" build.log | tail -n 35; exit 1)
 
